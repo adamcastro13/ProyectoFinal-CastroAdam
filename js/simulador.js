@@ -1,6 +1,4 @@
-// ===============================================
 // GESTIÓN DE DATOS
-// ===============================================
 
 function obtenerProductos() {
     const productosGuardados = localStorage.getItem('productos');
@@ -20,18 +18,12 @@ function guardarMovimientos(movimientos) {
     localStorage.setItem('movimientos', JSON.stringify(movimientos));
 }
 
-// ===============================================
-// VARIABLES GLOBALES
-// ===============================================
-
 let productosActuales = obtenerProductos();
 let productoSeleccionado = null;
 let ultimasVentas = [];
 
-// ===============================================
-// CARGAR PRODUCTOS EN EL SELECT
-// ===============================================
 
+// CARGAR PRODUCTOS EN EL SELECT
 function cargarProductosEnSelect() {
     const select = document.getElementById('selectProductos');
     
@@ -56,10 +48,7 @@ function cargarProductosEnSelect() {
     });
 }
 
-// ===============================================
 // PREVIEW DEL PRODUCTO SELECCIONADO
-// ===============================================
-
 function mostrarPreviewProducto(productoId) {
     const producto = productosActuales.find(p => p.id === parseInt(productoId));
     
@@ -98,10 +87,8 @@ function ocultarPreview() {
     productoSeleccionado = null;
 }
 
-// ===============================================
-// VALIDACIÓN Y REGISTRO DE VENTA
-// ===============================================
 
+// VALIDACIÓN Y REGISTRO DE VENTA
 function validarVenta(cantidad) {
     const errores = [];
     
@@ -123,8 +110,6 @@ function validarVenta(cantidad) {
 function registrarVenta() {
     const inputCantidad = document.getElementById('inputCantidad');
     const cantidad = parseInt(inputCantidad.value);
-    
-    // Validar
     const errores = validarVenta(cantidad);
     
     if (errores.length > 0) {
@@ -185,9 +170,6 @@ function registrarVenta() {
     }
 }
 
-// ===============================================
-// ACTUALIZAR SELECT DESPUÉS DE UNA VENTA
-// ===============================================
 
 function actualizarProductoEnSelect(productoId) {
     const select = document.getElementById('selectProductos');
@@ -208,10 +190,7 @@ function actualizarProductoEnSelect(productoId) {
     });
 }
 
-// ===============================================
 // MENSAJES DE FEEDBACK
-// ===============================================
-
 function mostrarMensaje(texto, tipo) {
     const mensajeDiv = document.getElementById('mensaje');
     mensajeDiv.textContent = texto;
@@ -224,10 +203,8 @@ function mostrarMensaje(texto, tipo) {
     }, 4000);
 }
 
-// ===============================================
-// RENDERIZAR ÚLTIMAS VENTAS
-// ===============================================
 
+// RENDERIZAR ÚLTIMAS VENTAS
 function renderizarUltimasVentas() {
     const lista = document.getElementById('listaSimulacion');
     
@@ -257,12 +234,8 @@ function renderizarUltimasVentas() {
     }).join('');
 }
 
-// ===============================================
-// EVENT LISTENERS
-// ===============================================
 
 document.addEventListener('DOMContentLoaded', () => {
-    // Cargar productos en el select
     cargarProductosEnSelect();
     
     // Renderizar ventas iniciales (vacío)
@@ -307,13 +280,11 @@ document.addEventListener('DOMContentLoaded', () => {
     window.addEventListener('focus', () => {
         productosActuales = obtenerProductos();
         
-        // Recargar select
         const select = document.getElementById('selectProductos');
         const valorSeleccionado = select.value;
         select.innerHTML = '<option value="">Seleccionar producto...</option>';
         cargarProductosEnSelect();
         
-        // Restaurar selección si todavía existe
         if (valorSeleccionado) {
             select.value = valorSeleccionado;
             mostrarPreviewProducto(valorSeleccionado);

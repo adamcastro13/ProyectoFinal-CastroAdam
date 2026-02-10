@@ -1,6 +1,4 @@
-// ===============================================
 // GESTIÓN DE DATOS Y LOCALSTORAGE
-// ===============================================
 
 function inicializarProductos() {
     const productosGuardados = localStorage.getItem('productos');
@@ -12,18 +10,16 @@ function inicializarProductos() {
     }
 }
 
-// Guardar productos en localStorage
+// Guardar y ver movimientos en localStorage
 function guardarProductos(productosArray) {
     localStorage.setItem('productos', JSON.stringify(productosArray));
 }
 
-// Obtener movimientos desde localStorage
 function obtenerMovimientos() {
     const movimientos = localStorage.getItem('movimientos');
     return movimientos ? JSON.parse(movimientos) : [];
 }
 
-// Guardar movimientos en localStorage
 function guardarMovimientos(movimientos) {
     localStorage.setItem('movimientos', JSON.stringify(movimientos));
 }
@@ -47,16 +43,13 @@ function registrarMovimiento(tipo, producto, cantidad) {
     return nuevoMovimiento;
 }
 
-// ===============================================
+
 // VARIABLES GLOBALES
-// ===============================================
 
 let productosActuales = inicializarProductos();
 let filtroActivo = 'todos'; // 'todos', 'bajoStock'
 
-// ===============================================
 // RENDERIZADO DE PRODUCTOS
-// ===============================================
 
 function renderizarProductos(productosParaMostrar) {
     const contenedor = document.getElementById('listadoProductos');
@@ -103,7 +96,6 @@ function renderizarProductos(productosParaMostrar) {
 
 // ===============================================
 // FUNCIONES DE FILTRADO Y BÚSQUEDA
-// ===============================================
 
 function filtrarProductos(termino) {
     const terminoLower = termino.toLowerCase();
@@ -134,9 +126,7 @@ function aplicarFiltros() {
     renderizarProductos(productosFiltrados);
 }
 
-// ===============================================
 // ESTADÍSTICAS DEL PANEL
-// ===============================================
 
 function actualizarEstadisticas() {
     const totalProductos = productosActuales.length;
@@ -155,9 +145,8 @@ function actualizarEstadisticas() {
     document.getElementById('movimientosHoy').textContent = movimientosHoy;
 }
 
-// ===============================================
+
 // HISTORIAL DE MOVIMIENTOS
-// ===============================================
 
 function renderizarHistorial(movimientosFiltrados = null) {
     const contenedor = document.getElementById('listaMovimientos');
@@ -226,17 +215,14 @@ function verDetalleProducto(productoId) {
     });
 }
 
-// ===============================================
+
 // EVENT LISTENERS
-// ===============================================
 
 document.addEventListener('DOMContentLoaded', () => {
-    // Renderizado inicial
     renderizarProductos(productosActuales);
     actualizarEstadisticas();
     renderizarHistorial();
     
-    // Buscador en tiempo real
     const buscador = document.getElementById('buscador');
     buscador.addEventListener('input', () => {
         filtroActivo = 'todos';
@@ -250,12 +236,10 @@ document.addEventListener('DOMContentLoaded', () => {
         buscador.value = '';
         aplicarFiltros();
         
-        // Feedback visual
         botonBajoStock.classList.add('active');
         setTimeout(() => botonBajoStock.classList.remove('active'), 200);
     });
     
-    // Botón mostrar todos
     const botonMostrarTodos = document.getElementById('botonMostrarTodos');
     botonMostrarTodos.addEventListener('click', () => {
         filtroActivo = 'todos';
