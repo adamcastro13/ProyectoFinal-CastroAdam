@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulador de Ventas - Rappi Turbo</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <script defer src="js/productos.js"></script>
+    <script defer src="js/simulador.js"></script>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-content">
+            <h1 class="logo">📦 Rappi Turbo Stock</h1>
+            <a href="index.html" class="nav-link">Panel de Control</a>
+        </div>
+    </nav>
+
+    <main class="simulador">
+        <div class="simulador-container">
+            <div class="simulador-header">
+                <h1>🛒 Simulador de Venta</h1>
+                <p class="subtitle">Registra ventas para actualizar el inventario automáticamente</p>
+            </div>
+
+            <div class="formulario-venta">
+                <div class="form-group">
+                    <label for="selectProductos">Producto</label>
+                    <select id="selectProductos" class="form-control">
+                        <option value="">Seleccionar producto...</option>
+                    </select>
+                </div>
+
+                <div class="producto-preview" id="productoPreview" style="display: none;">
+                    <img id="previewImagen" src="" alt="">
+                    <div class="preview-info">
+                        <h3 id="previewTitulo"></h3>
+                        <p class="preview-ean">EAN: <span id="previewEan"></span></p>
+                        <p class="preview-stock">Stock disponible: <span id="previewStock"></span> unidades</p>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="inputCantidad">Cantidad</label>
+                    <input type="number" id="inputCantidad" class="form-control" placeholder="Ingrese cantidad" min="1" value="1">
+                </div>
+
+                <button id="botonRegistrarVenta" class="btn btn-primary btn-large">
+                    Registrar Venta
+                </button>
+
+                <div id="mensaje" class="mensaje"></div>
+            </div>
+
+            <div class="resumen-ventas">
+                <h3>📋 Últimas Ventas Registradas</h3>
+                <ul id="listaSimulacion" class="lista-ventas"></ul>
+            </div>
+        </div>
+    </main>
+
+
+</body>
+</html>

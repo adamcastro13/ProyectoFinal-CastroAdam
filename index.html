@@ -1,16 +1,65 @@
-<html lang="en">
+<!DOCTYPE html>
+<html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Example</title>
-    <script defer src="index.js"></script>
+    <title>Panel de Control - Stock Rappi Turbo</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <script defer src="js/productos.js"></script>
+    <script defer src="js/app.js"></script>
 </head>
-<body 
-style="
-    text-align: center;"
-    >
-    <h1>WELCOME WELCOME</h1>
-    
-</body>
+<body>
+    <nav class="navbar">
+        <div class="nav-content">
+            <h1 class="logo">📦 Rappi Turbo Stock</h1>
+            <a href="simulador.html" class="nav-link">Simulador de Ventas</a>
+        </div>
+    </nav>
 
+    <main class="panel-control">
+        <div class="panel-header">
+            <h2>Panel de Control</h2>
+            <div class="stats">
+                <div class="stat-card">
+                    <span class="stat-label">Total Productos</span>
+                    <span class="stat-value" id="totalProductos">0</span>
+                </div>
+                <div class="stat-card alert">
+                    <span class="stat-label">Bajo Stock</span>
+                    <span class="stat-value" id="totalBajoStock">0</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-label">Movimientos Hoy</span>
+                    <span class="stat-value" id="movimientosHoy">0</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="buscador-container">
+            <div class="search-box">
+                <input type="text" id="buscador" placeholder="🔍 Buscar por nombre o código EAN...">
+            </div>
+            <div class="filter-buttons">
+                <button id="botonFiltrarBajoStock" class="btn btn-warning">⚠️ Bajo Stock</button>
+                <button id="botonMostrarTodos" class="btn btn-secondary">Ver Todos</button>
+            </div>
+        </div>
+
+        <div id="listadoProductos" class="productos-grid"></div>
+
+        <div class="historial-container">
+            <div class="historial-header">
+                <h2>📊 Historial de Movimientos</h2>
+                <div class="historial-controls">
+                    <button id="verTodoHistorial" class="btn btn-primary">Ver Todo</button>
+                    <button id="limpiarHistorial" class="btn btn-danger">Limpiar Historial</button>
+                </div>
+            </div>
+            <div id="listaMovimientos" class="movimientos-lista"></div>
+        </div>
+    </main>
+
+
+</body>
 </html>
