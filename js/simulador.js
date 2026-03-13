@@ -2,7 +2,7 @@
 
 function obtenerProductos() {
     const productosGuardados = localStorage.getItem('productos');
-    return productosGuardados ? JSON.parse(productosGuardados) : productos;
+    return productosGuardados ? JSON.parse(productosGuardados) : [];
 }
 
 function guardarProductos(productosArray) {
@@ -155,6 +155,15 @@ function registrarVenta() {
     
     // Actualizar interfaz
     mostrarMensaje(`✅ Venta registrada: ${cantidad} x ${productoSeleccionado.titulo}`, 'success');
+    Swal.fire({
+        toast: true,
+        position: 'top-end',
+        icon: 'success',
+        title: `Venta registrada: ${productoSeleccionado.titulo}`,
+        showConfirmButton: false,
+        timer: 2000
+    });
+
     actualizarProductoEnSelect(productoSeleccionado.id);
     mostrarPreviewProducto(productoSeleccionado.id);
     renderizarUltimasVentas();
@@ -235,59 +244,58 @@ function renderizarUltimasVentas() {
 }
 
 
-document.addEventListener('DOMContentLoaded', () => {
+
+cargarProductosEnSelect();
+
+// Renderizar ventas iniciales (vacío)
+renderizarUltimasVentas();
+
+// Evento: cambio en el select de productos
+const selectProductos = document.getElementById('selectProductos');
+selectProductos.addEventListener('change', (e) => {
+    const productoId = e.target.value;
+    
+    if (productoId) {
+        mostrarPreviewProducto(productoId);
+    } else {
+        ocultarPreview();
+    }
+});
+
+// Evento: validar cantidad en tiempo real
+const inputCantidad = document.getElementById('inputCantidad');
+inputCantidad.addEventListener('input', (e) => {
+    const cantidad = parseInt(e.target.value);
+    
+    if (productoSeleccionado && cantidad > productoSeleccionado.stock) {
+        inputCantidad.classList.add('input-error');
+    } else {
+        inputCantidad.classList.remove('input-error');
+    }
+});
+
+// Evento: registrar venta
+const botonRegistrar = document.getElementById('botonRegistrarVenta');
+botonRegistrar.addEventListener('click', registrarVenta);
+
+// Evento: Enter en el input de cantidad
+inputCantidad.addEventListener('keypress', (e) => {
+    if (e.key === 'Enter') {
+        registrarVenta();
+    }
+});
+
+// Actualizar productos si volvemos de otra página
+window.addEventListener('focus', () => {
+    productosActuales = obtenerProductos();
+    
+    const select = document.getElementById('selectProductos');
+    const valorSeleccionado = select.value;
+    select.innerHTML = '<option value="">Seleccionar producto...</option>';
     cargarProductosEnSelect();
     
-    // Renderizar ventas iniciales (vacío)
-    renderizarUltimasVentas();
-    
-    // Evento: cambio en el select de productos
-    const selectProductos = document.getElementById('selectProductos');
-    selectProductos.addEventListener('change', (e) => {
-        const productoId = e.target.value;
-        
-        if (productoId) {
-            mostrarPreviewProducto(productoId);
-        } else {
-            ocultarPreview();
-        }
-    });
-    
-    // Evento: validar cantidad en tiempo real
-    const inputCantidad = document.getElementById('inputCantidad');
-    inputCantidad.addEventListener('input', (e) => {
-        const cantidad = parseInt(e.target.value);
-        
-        if (productoSeleccionado && cantidad > productoSeleccionado.stock) {
-            inputCantidad.classList.add('input-error');
-        } else {
-            inputCantidad.classList.remove('input-error');
-        }
-    });
-    
-    // Evento: registrar venta
-    const botonRegistrar = document.getElementById('botonRegistrarVenta');
-    botonRegistrar.addEventListener('click', registrarVenta);
-    
-    // Evento: Enter en el input de cantidad
-    inputCantidad.addEventListener('keypress', (e) => {
-        if (e.key === 'Enter') {
-            registrarVenta();
-        }
-    });
-    
-    // Actualizar productos si volvemos de otra página
-    window.addEventListener('focus', () => {
-        productosActuales = obtenerProductos();
-        
-        const select = document.getElementById('selectProductos');
-        const valorSeleccionado = select.value;
-        select.innerHTML = '<option value="">Seleccionar producto...</option>';
-        cargarProductosEnSelect();
-        
-        if (valorSeleccionado) {
-            select.value = valorSeleccionado;
-            mostrarPreviewProducto(valorSeleccionado);
-        }
-    });
+    if (valorSeleccionado) {
+        select.value = valorSeleccionado;
+        mostrarPreviewProducto(valorSeleccionado);
+    }
 });

@@ -1,12 +1,26 @@
+async function cargarProductosDesdeJSON() {
+    try {
+        const response = await fetch('data/productos.json');
+        const data = await response.json();
+        return data;
+    } catch (error) {
+        console.error('Error cargando productos:', error);
+        return [];
+    }
+}
+
+
 // GESTIÓN DE DATOS Y LOCALSTORAGE
 
-function inicializarProductos() {
+async function inicializarProductos() {
     const productosGuardados = localStorage.getItem('productos');
+
     if (productosGuardados) {
         return JSON.parse(productosGuardados);
     } else {
-        guardarProductos(productos);
-        return productos;
+        const productosJSON = await cargarProductosDesdeJSON();
+        guardarProductos(productosJSON);
+        return productosJSON;
     }
 }
 
@@ -46,8 +60,21 @@ function registrarMovimiento(tipo, producto, cantidad) {
 
 // VARIABLES GLOBALES
 
-let productosActuales = inicializarProductos();
+let productosActuales = [];
 let filtroActivo = 'todos'; // 'todos', 'bajoStock'
+
+async function iniciarApp() {
+
+    productosActuales = await inicializarProductos();
+
+    renderizarProductos(productosActuales);
+    actualizarEstadisticas();
+    renderizarHistorial();
+
+    inicializarEventos();
+}
+
+iniciarApp();
 
 // RENDERIZADO DE PRODUCTOS
 
@@ -218,56 +245,68 @@ function verDetalleProducto(productoId) {
 
 // EVENT LISTENERS
 
-document.addEventListener('DOMContentLoaded', () => {
-    renderizarProductos(productosActuales);
-    actualizarEstadisticas();
-    renderizarHistorial();
-    
+
+renderizarProductos(productosActuales);
+actualizarEstadisticas();
+renderizarHistorial();
+
+function inicializarEventos() {
+
     const buscador = document.getElementById('buscador');
     buscador.addEventListener('input', () => {
         filtroActivo = 'todos';
         aplicarFiltros();
     });
-    
-    // Filtro de bajo stock
+
     const botonBajoStock = document.getElementById('botonFiltrarBajoStock');
     botonBajoStock.addEventListener('click', () => {
         filtroActivo = 'bajoStock';
         buscador.value = '';
         aplicarFiltros();
-        
+
         botonBajoStock.classList.add('active');
         setTimeout(() => botonBajoStock.classList.remove('active'), 200);
     });
-    
+
     const botonMostrarTodos = document.getElementById('botonMostrarTodos');
     botonMostrarTodos.addEventListener('click', () => {
         filtroActivo = 'todos';
         buscador.value = '';
         aplicarFiltros();
     });
-    
-    // Ver todo el historial
+
     const botonVerTodo = document.getElementById('verTodoHistorial');
     botonVerTodo.addEventListener('click', () => {
         renderizarHistorial();
     });
-    
-    // Limpiar historial
-    const botonLimpiar = document.getElementById('limpiarHistorial');
-    botonLimpiar.addEventListener('click', () => {
-        if (confirm('¿Estás seguro de que deseas eliminar todo el historial? Esta acción no se puede deshacer.')) {
+
+const botonLimpiar = document.getElementById('limpiarHistorial');
+
+botonLimpiar.addEventListener('click', () => {
+
+    Swal.fire({
+        title: 'Eliminar historial',
+        text: '¿Seguro que deseas borrar todos los movimientos?',
+        icon: 'warning',
+        showCancelButton: true,
+        confirmButtonText: 'Sí, borrar',
+        cancelButtonText: 'Cancelar'
+    }).then((result) => {
+
+        if (result.isConfirmed) {
             localStorage.removeItem('movimientos');
             renderizarHistorial();
             actualizarEstadisticas();
         }
+
     });
-    
-    // Actualizar datos si volvemos de otra página
-    window.addEventListener('focus', () => {
-        productosActuales = inicializarProductos();
-        aplicarFiltros();
-        actualizarEstadisticas();
-        renderizarHistorial();
-    });
+
+});
+}
+// Actualizar datos si volvemos de otra página
+window.addEventListener('focus', () => {
+    productosActuales = inicializarProductos();
+    aplicarFiltros();
+    actualizarEstadisticas();
+    renderizarHistorial();
 });
